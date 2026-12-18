@@ -1,9 +1,8 @@
-# Stage Objectives App · FUSTERSAURA
+# Teaching Plan · FUSTERSAURA
 
-Interactive tutorial on the General Stage Objectives section of the English teaching plan (Region of Murcia and Comunitat Valenciana, ESO and Bachillerato).
+Entry portal (login with the reservations-app DNI + password, or teacher email) with one card per part of the English teaching plan.
 
-- `index.html` – the app (single file)
-- `models/` – completed models (Word + PDF)
-- `templates/` – Option A / B templates (Word)
+- `/` – portal (index.html)
+- `/stage-objectives/` – General Stage Objectives app, templates and completed models
 
-Deployed on Netlify; embeddable in Moodle (cursosfustersaura.es) via iframe.
+Deployed on Netlify; embeddable in Moodle (cursosfustersaura.es).
