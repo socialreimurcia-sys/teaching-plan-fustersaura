@@ -7,21 +7,29 @@
     Content-Security-Policy = "frame-ancestors 'self' https://cursosfustersaura.es https://*.cursosfustersaura.es"
 
 [[headers]]
-  for = "/stage-objectives/models/*"
+  for = "/stage-objectives/app/models/*"
   [headers.values]
     Content-Disposition = "attachment"
 
 [[headers]]
-  for = "/stage-objectives/templates/*"
+  for = "/stage-objectives/app/templates/*"
   [headers.values]
     Content-Disposition = "attachment"
 
 # old addresses from the first version
 [[redirects]]
   from = "/templates/*"
-  to = "/stage-objectives/templates/:splat"
+  to = "/stage-objectives/app/templates/:splat"
   status = 301
 [[redirects]]
   from = "/models/*"
-  to = "/stage-objectives/models/:splat"
+  to = "/stage-objectives/app/models/:splat"
+  status = 301
+[[redirects]]
+  from = "/stage-objectives/templates/*"
+  to = "/stage-objectives/app/templates/:splat"
+  status = 301
+[[redirects]]
+  from = "/stage-objectives/models/*"
+  to = "/stage-objectives/app/models/:splat"
   status = 301
