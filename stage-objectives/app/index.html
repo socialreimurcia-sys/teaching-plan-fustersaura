@@ -302,6 +302,14 @@ details.bd summary small{display:block;font:700 10.5px Arial;letter-spacing:.14e
 details.bd summary b{font-family:Georgia,serif;font-weight:400;font-size:21px}
 .bd-in{padding:18px 20px}
 @media(max-width:640px){.wd{margin-left:0!important}.wd-art{width:60px}.wd-art .art{width:56px;height:44px}.lg2-art{width:56px}.lg2-art .art{width:52px}}
+
+.oic{display:inline-flex;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;flex:none;margin-bottom:8px}
+.oic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.oic.big{width:54px;height:54px;margin:0}.oic.big svg{width:32px;height:32px}
+#objs .ob{display:flex;flex-direction:column;align-items:flex-start;padding:16px 16px 14px;border-radius:16px;min-height:150px;transition:transform .12s,box-shadow .12s}
+#objs .ob:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+#objs .ob>b{font-family:Georgia,serif;font-size:22px;display:flex;align-items:center;gap:6px}
+#objs .ob>span{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -845,16 +853,35 @@ function ladder(){
 }
 
 /* ---------- 5 explorer ---------- */
+
+const OIC=[
+ [/Sustainable|SDG|Climate/i,"#2e7d32","#e8f5e9",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/><path d="M16 5c2 0 3 1.5 3 3-2 0-3-1.5-3-3z" fill="currentColor"/>'],
+ [/Mobility/i,"#00838f","#e0f7fa",'<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l-1.5-3H6M15 9l-2 8"/>'],
+ [/Artistic/i,"#ad1457","#fce4ec",'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/>'],
+ [/Physical education|Body|Health/i,"#c62828","#ffebee",'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M5 12h3l2-3 2 5 2-3h5"/>'],
+ [/Consumption|Animals/i,"#6d4c41","#efebe9",'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2.5-4 2.5S8 19 8 17z"/>'],
+ [/Research|Science|technology|Problem/i,"#00695c","#e0f2f1",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>'],
+ [/Gender|Equality|Non-discrimination/i,"#6a1b9a","#f3e5f5",'<circle cx="9" cy="10" r="4.5"/><path d="M9 14.5V21M6.5 18.5h5"/><circle cx="16" cy="8" r="3.5"/><path d="M18.5 5.5L22 2M18.5 2H22v3.5"/>'],
+ [/Citizenship|Contemporary world|Solidarity/i,"#1F4E9A","#e8eef9",'<circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M3 19a5 5 0 0 1 10 0M11 19a5 5 0 0 1 10 0"/>'],
+ [/Discipline|Study|Reading/i,"#37474f","#eceff1",'<path d="M4 4h5v16H4zM10 4h5v16h-5z"/><path d="M16 5l4-1 3 15-4 1z"/>'],
+ [/Maturity|Conflict|Emotion|Peaceful/i,"#d84315","#fbe9e7",'<path d="M20 7c-2 0-4 1-5 3-1-3-4-5-8-5 1 3 2 5 5 6l-6 7c3 1 7 0 9-3l2 1 3-4c1-2 1-4 0-5z"/>'],
+ [/Information|ICT|Digital/i,"#0277bd","#e1f5fe",'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M10 9l-2 2 2 2M14 9l2 2-2 2"/>'],
+ [/Entrepreneurship|Creativity|Learning to learn/i,"#f9a825","#fff8e1",'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'],
+ [/Culture|Heritage/i,"#8d6e63","#f3ede9",'<path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>'],
+ [/Foreign|Multilingual/i,"#1565c0","#e3f2fd",'<path d="M3 5h11v8H8l-4 3v-3H3z"/><path d="M14 9h7v8h-1v3l-4-3h-5v-4"/>'],
+ [/Spanish|Valencian|Literature|literary/i,"#4e342e","#efebe9",'<path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h12v3H6a2 2 0 0 1-2-1z"/><path d="M9 7h6M9 10h6"/>'],
+];
+const oic=(lab,big)=>{const m=OIC.find(x=>x[0].test(lab||""))||[0,"#555","#f1f1ef",'<circle cx="12" cy="12" r="8"/>'];return `<span class="oic${big?" big":""}" style="color:${m[1]};background:${m[2]}"><svg viewBox="0 0 24 24">${m[3]}</svg></span>`};
 function explorer(){
   const L=objectives();
   $("#objBadge").textContent=normName();$("#objBadge").className="reg "+st.r;
   $("#objIntro").innerHTML=st.r==="cv"?"The Valencian decree numbers the objectives. Purple cards are objectives the Valencian decree <b>adds</b>; blue numbers mark objectives whose wording changes.":"The Murcia decree keeps the Royal Decree's letters.";
-  $("#objs").innerHTML=L.map(o=>`<button class="ob ${st.obj===o.k?"on":""} ${o.extra?"addobj":""} ${realChg(o.k).length?"chgobj":""}" data-o="${o.k}"><b>${mark(o)}${o.extra?'<span class="addtag">added</span>':""}${realChg(o.k).length?'<span class="chgtag">'+(o.split?"split":"changed")+'</span>':""}</b><span>${st.lab?esc(o.lab):"…"}</span>${st.desc?`<span style="display:block;margin-top:4px;font-weight:700;color:inherit">${o.d.map(dtip).join(" · ")}</span>`:""}</button>`).join("");
+  $("#objs").innerHTML=L.map(o=>`<button class="ob ${st.obj===o.k?"on":""} ${o.extra?"addobj":""} ${realChg(o.k).length?"chgobj":""}" data-o="${o.k}">${oic(o.lab)}<b>${mark(o)}${o.extra?'<span class="addtag">added</span>':""}${realChg(o.k).length?'<span class="chgtag">'+(o.split?"split":"changed")+'</span>':""}</b><span>${st.lab?esc(o.lab):"…"}</span>${st.desc?`<span style="display:block;margin-top:4px;font-weight:700;color:inherit">${o.d.map(dtip).join(" · ")}</span>`:""}</button>`).join("");
   $("#tLab").classList.toggle("on",st.lab);$("#tDesc").classList.toggle("on",st.desc);
   const o=L.find(x=>x.k===st.obj);
   if(!o){$("#objPanel").innerHTML='<p class="muted">Select an objective to see its text, label, descriptors and an example.</p>';return}
   const ex=!isB()?(o.rd===null&&o.extra?EX.sdg:EX[o.rd||o.k]):null;
-  $("#objPanel").innerHTML=`<div class="kick">${esc(normName())}</div><h2 style="margin-top:0">${mark(o)} ${esc(o.lab)}${o.extra?' <span class="addtag">added by the regional decree</span>':""}</h2>
+  $("#objPanel").innerHTML=`<div class="kick">${esc(normName())}</div><h2 style="margin-top:0;display:flex;align-items:center;gap:12px">${oic(o.lab,1)}${mark(o)} ${esc(o.lab)}${o.extra?' <span class="addtag">added by the regional decree</span>':""}</h2>
    <p>${hl(o.en,o.k,"en")}</p>
    <details><summary>Official Spanish text</summary><div class="in"><p class="small">${hl(o.es,o.k,"es")}</p></div></details>
    ${o.rd&&st.r==="cv"?`<p class="small muted">Equivalent in the Royal Decree: objective ${o.rd})</p>`:""}
