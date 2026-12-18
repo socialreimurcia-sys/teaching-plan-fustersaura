@@ -267,6 +267,41 @@ nav .grp:first-child{padding-top:4px}
 .dual b{font-family:Georgia,serif;font-weight:400;font-size:21px}.dual p{margin:4px 0 0;color:#333}
 @media(max-width:900px){.ig{grid-template-columns:minmax(0,1fr)}.notes{position:static}.tagmap{grid-template-columns:minmax(0,1fr)}.tm-arrows{display:none}.tagwrap{margin-bottom:14px}.dual{grid-template-columns:minmax(0,1fr)}.ja{display:none}}
 
+
+.ladder{display:flex;flex-direction:column;gap:0}
+.wd{display:flex;align-items:center;gap:18px;border:1.5px solid var(--line);border-radius:18px;padding:14px 20px;background:#fff;max-width:760px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.wd.s{border-color:#1F4E9A;background:#f6f9fe}
+.wd-art{flex:none;width:86px;height:64px;display:flex;align-items:center;justify-content:center}
+.wd-art .art{width:80px;height:60px}.wd-art .flag{border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.wd-t small{display:block;font:700 11px Arial;letter-spacing:.14em;text-transform:uppercase;color:#1F4E9A;margin-bottom:2px}
+.wd-t>b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;line-height:1.25;margin-bottom:3px}
+.wd-t>span{font-size:14.5px;color:#444}.wd-t b .new{font:inherit;color:#1E7B34}
+.wd-ar{height:22px;margin-left:60px;border-left:2px dashed #c9c9c4}
+.lg2wrap{position:relative;display:flex;flex-direction:column;gap:12px;margin:14px 0 6px;padding-left:0}
+.lg2{display:flex;gap:18px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.lg2.rg{border-color:#1F4E9A;background:#f6f9fe}
+.lg2-art{flex:none;width:74px;height:56px;display:flex;align-items:center;justify-content:center}.lg2-art .art{width:70px;height:54px}.lg2-art .flag{width:66px;height:44px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.lg2-t small{display:block;font:700 11px Arial;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+.lg2-t div{font-size:15.5px}
+#lvSeg{margin-top:6px}
+table.refs{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%}
+table.refs th{background:#f4f4f2;border:0;border-bottom:1px solid var(--line)}table.refs td{border:0;border-bottom:1px solid #eee;vertical-align:top}
+table.refs tr:last-child td{border-bottom:0}
+table.refs th:first-child,table.refs td:first-child{width:22%}
+table.refs .ref{display:inline-block;margin:3px 6px 3px 0;background:#f4f4f2;border-radius:8px;padding:3px 9px;white-space:nowrap}
+details.bd{border:1.5px solid var(--line);border-radius:18px;margin:14px 0;background:#fff;overflow:hidden}
+details.bd[open]{border-color:#1F4E9A}
+details.bd>summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 20px;cursor:pointer}
+details.bd>summary::-webkit-details-marker{display:none}
+details.bd>summary::after{content:"+";margin-left:auto;font-size:26px;color:#1F4E9A;font-weight:300}
+details.bd[open]>summary::after{content:"–"}
+details.bd[open]>summary{background:#f6f9fe;border-bottom:1px solid #e3eaf6}
+.bd-i{width:48px;height:48px;border-radius:14px;background:#1F4E9A;display:flex;align-items:center;justify-content:center;flex:none}
+.bd-i svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+details.bd summary small{display:block;font:700 10.5px Arial;letter-spacing:.14em;color:#1F4E9A}
+details.bd summary b{font-family:Georgia,serif;font-weight:400;font-size:21px}
+.bd-in{padding:18px 20px}
+@media(max-width:640px){.wd{margin-left:0!important}.wd-art{width:60px}.wd-art .art{width:56px;height:44px}.lg2-art{width:56px}.lg2-art .art{width:52px}}
 </style>
 </head>
 <body>
@@ -381,7 +416,7 @@ nav .grp:first-child{padding-top:4px}
 </div>
 <h3 class="sv-h">Look at your context</h3>
 <div class="sv-tips"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><p><b>Who are your students and families?</b>Needs of the community: literacy, coexistence, equality, health…</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 9v11h14V9M10 20v-5h4v5"/></svg><p><b>What does your school have?</b>Plans and programmes: Equality Plan, Reading Plan, Erasmus+, healthy school…</p></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><p><b>What happens during the year?</b>Commemorations and activities: 25N, 8M, Book Day, Science Week…</p></div></div>
-<p><button class="btn" data-goto="Personalise">Try the personalisation builder ›</button></p><div class="sv-nav"><button class="sv-prev">‹ Previous move</button><button class="sv-next">Next move ›</button></div></div>
+<p><button class="btn" data-goto="Personalised builder" data-open="0">Try the personalisation builder ›</button></p><div class="sv-nav"><button class="sv-prev">‹ Previous move</button><button class="sv-next">Next move ›</button></div></div>
   <div class="sv-panel" data-p="2"><div class="sv-ph"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><div><small>MOVE 3 OF 3</small><h2>Show your contribution</h2></div></div><div class="sv-goal"><span>GOAL</span>Show how <b>your English</b> contributes: first all year, then in specific units.</div>
 <div class="sv-two">
  <div class="lv g"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><small>LEVEL 1 · GENERAL</small><b>“Across our teaching plan, …”</b><p>Methodology · groupings · routines · types of activity</p></div>
@@ -391,7 +426,7 @@ nav .grp:first-child{padding-top:4px}
 <h3 class="sv-h">Look at your units</h3>
 <p class="muted small" style="margin-top:-4px">Which of your 12 units fits each objective? Example with the imaginary 3º ESO units of the model:</p>
 <div class="units" id="unitGrid"></div>
-<p><button class="btn" data-goto="Contribute">Try the contribution builder ›</button></p><div class="sv-nav"><button class="sv-prev">‹ Previous move</button></div></div>
+<p><button class="btn" data-goto="Personalised builder" data-open="1">Try the contribution builder ›</button></p><div class="sv-nav"><button class="sv-prev">‹ Previous move</button></div></div>
 </section>
 <section class="pg sv" data-t="Your turn" data-g="Start here">
   <div class="kick">Your turn</div>
@@ -433,6 +468,35 @@ nav .grp:first-child{padding-top:4px}
   <h1>Checklist</h1>
   <div id="checks"></div>
 </section>
+<section class="pg" data-t="Personalised builder" data-g="Start here">
+  <div class="kick">Practise before you write</div>
+  <h1>Personalised builder</h1>
+  <p class="muted">Two builders. Unfold one, choose the options and copy the sentence into your template.</p>
+  <details class="bd" open><summary><span class="bd-i"><svg viewBox='0 0 24 24'><path d='M4 20h4L19 9l-4-4L4 16z'/><path d='M13.5 6.5l4 4'/></svg></span><span><small>BUILDER 1 · THE SCHOOL'S PART</small><b>Personalise the objective (reformulation)</b></span></summary><div class="bd-in"><div class="formula"><div><b>Official objective</b><br><span class="small muted">as in the regional decree</span></div><div class="op">+</div><div><b>“, through / by means of”</b><br><span class="small muted">plan, programme, service or activity</span></div><div class="op">+</div><div><b>“since / given”</b><br><span class="small muted">context feature (optional)</span></div></div>
+  <div class="grid3">
+    <div class="field"><label for="pObj">Objective</label><select id="pObj"></select></div>
+    <div class="field"><label for="pPlan">School plan or programme</label><select id="pPlan"></select></div>
+    <div class="field"><label for="pCtx">Context feature</label><select id="pCtx"></select></div>
+  </div>
+  <div class="field"><label for="pFree">Or write your own “through…” clause</label><input type="text" id="pFree" placeholder="e.g. through our Erasmus+ exchange with a school in Ireland"></div>
+  <div class="out" id="pOut"></div>
+  <div style="margin-top:10px"><button class="btn" id="pCopy">Copy</button> <span class="small muted" id="pMsg"></span></div>
+</div></details>
+  <details class="bd"><summary><span class="bd-i"><svg viewBox='0 0 24 24'><path d='M12 3l9 5-9 5-9-5z'/><path d='M3 13l9 5 9-5'/></svg></span><span><small>BUILDER 2 · OUR PART</small><b>Personalise the contribution (general + specific)</b></span></summary><div class="bd-in"><div class="grid2">
+    <div class="card"><h2 style="margin-top:0">1 · General</h2><p class="small">“Across our teaching plan, …” — methodology, groupings, routines, activity types and assessment tools that run through every unit.</p></div>
+    <div class="card"><h2 style="margin-top:0">2 · Specific</h2><p class="small">“More specifically, in Unit N, ‘Title’, …” — one unit, its task, its final product, audience and date.</p></div>
+  </div>
+  <h2>Contribution builder</h2>
+  <div class="grid2">
+    <div class="field"><label for="cMet">Methodological strategy (general layer)</label><select id="cMet"></select></div>
+    <div class="field"><label for="cEff">Effect on the capacity</label><select id="cEff"></select></div>
+    <div class="field"><label for="cUnit">Unit (specific layer)</label><input type="text" id="cUnit" list="unitList" value="Unit 3. Breaking the Mould"><datalist id="unitList"></datalist></div>
+    <div class="field"><label for="cProd">Task and final product</label><input type="text" id="cProd" value="students launch a counter-advertising campaign for 25 November"></div>
+  </div>
+  <div class="out" id="cOut"></div>
+  <div style="margin-top:10px"><button class="btn" id="cCopy">Copy</button> <span class="small muted" id="cMsg"></span></div>
+</div></details>
+</section>
 <section class="pg" data-t="Big picture" data-g="Reference">
   <div class="kick">Big picture</div>
   <h1>Six questions you must be able to answer</h1>
@@ -453,8 +517,9 @@ nav .grp:first-child{padding-top:4px}
 <section class="pg" data-t="Legislation" data-g="Reference">
   <div class="kick">Legislation</div>
   <h1>Where do they come from? <button class="reg" id="regBadge" title="Click to switch region"></button></h1>
-  <p class="muted small">Each level shows <b>ESO</b> and <b>Bachillerato</b> side by side. Click the coloured label to switch between the Region of Murcia and the Comunitat Valenciana.</p>
-  <div style="overflow-x:auto"><table id="legal"></table></div>
+  <p class="muted small">From the top (the State) to your region. Switch <b>ESO / Bachillerato</b> here, and click the coloured label to switch region.</p>
+  <span class="seg" id="lvSeg"></span>
+  <div class="lg2wrap" id="legal"></div>
   <div class="card t small" style="margin-top:14px" id="legalNote"></div>
   <h2>Where the stage objectives are mentioned</h2>
   <p class="muted small">National regulations stay the same; regional decrees change with the region. Hover an article to see what it says.</p>
@@ -491,36 +556,8 @@ nav .grp:first-child{padding-top:4px}
   <div id="pool"></div>
   <div id="scNote" class="small muted"></div>
 </section>
-<section class="pg" data-t="Personalise" data-g="Reference">
-  <div class="kick">Step 4 · Personalise · the school's part</div>
-  <h1>Personalisation builder</h1>
-  <div class="formula"><div><b>Official objective</b><br><span class="small muted">as in the regional decree</span></div><div class="op">+</div><div><b>“, through / by means of”</b><br><span class="small muted">plan, programme, service or activity</span></div><div class="op">+</div><div><b>“since / given”</b><br><span class="small muted">context feature (optional)</span></div></div>
-  <div class="grid3">
-    <div class="field"><label for="pObj">Objective</label><select id="pObj"></select></div>
-    <div class="field"><label for="pPlan">School plan or programme</label><select id="pPlan"></select></div>
-    <div class="field"><label for="pCtx">Context feature</label><select id="pCtx"></select></div>
-  </div>
-  <div class="field"><label for="pFree">Or write your own “through…” clause</label><input type="text" id="pFree" placeholder="e.g. through our Erasmus+ exchange with a school in Ireland"></div>
-  <div class="out" id="pOut"></div>
-  <div style="margin-top:10px"><button class="btn" id="pCopy">Copy</button> <span class="small muted" id="pMsg"></span></div>
-</section>
-<section class="pg" data-t="Contribute" data-g="Reference">
-  <div class="kick">Step 5 · Contribute · our part</div>
-  <h1>Two layers of contribution <span class="newtag">NEW</span></h1>
-  <div class="grid2">
-    <div class="card"><h2 style="margin-top:0">1 · General</h2><p class="small">“Across our teaching plan, …” — methodology, groupings, routines, activity types and assessment tools that run through every unit.</p></div>
-    <div class="card"><h2 style="margin-top:0">2 · Specific</h2><p class="small">“More specifically, in Unit N, ‘Title’, …” — one unit, its task, its final product, audience and date.</p></div>
-  </div>
-  <h2>Contribution builder</h2>
-  <div class="grid2">
-    <div class="field"><label for="cMet">Methodological strategy (general layer)</label><select id="cMet"></select></div>
-    <div class="field"><label for="cEff">Effect on the capacity</label><select id="cEff"></select></div>
-    <div class="field"><label for="cUnit">Unit (specific layer)</label><input type="text" id="cUnit" list="unitList" value="Unit 3. Breaking the Mould"><datalist id="unitList"></datalist></div>
-    <div class="field"><label for="cProd">Task and final product</label><input type="text" id="cProd" value="students launch a counter-advertising campaign for 25 November"></div>
-  </div>
-  <div class="out" id="cOut"></div>
-  <div style="margin-top:10px"><button class="btn" id="cCopy">Copy</button> <span class="small muted" id="cMsg"></span></div>
-</section>
+
+
 <section class="pg" data-t="Direct or indirect" data-g="Other things">
   <div class="kick">Honesty pays</div>
   <h1>Direct, strong or indirect? <span class="newtag">NEW</span></h1>
@@ -781,7 +818,11 @@ function legal(){
    cv?["Specific competence → descriptor links","<b>Only in RD 217/2022, Annex II</b> (Foreign Language). D 107 links its 7 SC to key competences only.","<b>Only in RD 243/2022, Annex II</b> (Foreign Language). D 103/2026 (1º) and D 108 (2º) link SC to key competences only."]
      :["Specific competence → descriptor links","D 235/2022, Annex III (same links as RD 217/2022)","D 251/2022, Annex III (same links as RD 243/2022)"]
   ];
-  $("#legal").innerHTML=`<tr><th>Level</th><th>ESO</th><th>Bachillerato</th></tr>`+rows.map(r=>`<tr><td class="lv">${r[0]}</td><td${!isB()?' style="outline:2px solid #111;outline-offset:-2px"':""}>${r[1]}</td><td${isB()?' style="outline:2px solid #111;outline-offset:-2px"':""}>${r[2]}</td></tr>`).join("");
+  const ARTS=[ART.law,ART.spain,ART[st.r],ART.en,ART.star,ART.link];
+  if(st.lv==null) st.lv=isB()?2:1;
+  $("#lvSeg").innerHTML=`<button data-v="1" class="${st.lv===1?"on":""}">ESO</button><button data-v="2" class="${st.lv===2?"on":""}">Bachillerato</button>`;
+  $("#legal").innerHTML=rows.map((r,i)=>`<div class="lg2 ${i===2?"rg":""}"><div class="lg2-art">${ARTS[i]}</div><div class="lg2-t"><small>${i+1} · ${r[0]}</small><div>${r[st.lv]}</div></div></div>`).join("");
+  if(0)$("#legal").innerHTML=`<tr><th>Level</th><th>ESO</th><th>Bachillerato</th></tr>`+rows.map(r=>`<tr><td class="lv">${r[0]}</td><td${!isB()?' style="outline:2px solid #111;outline-offset:-2px"':""}>${r[1]}</td><td${isB()?' style="outline:2px solid #111;outline-offset:-2px"':""}>${r[2]}</td></tr>`).join("");
   $("#legalNote").innerHTML=cv?"In both stages the objectives come from the <b>Royal Decree</b>, but the Valencian decrees <b>number</b> them (1, 2, 3…) and <b>add or split</b> some: always quote the Valencian numbering and wording in a Valencian teaching plan.":"In both stages the objectives always come from the <b>Royal Decree</b>; the Murcia decrees simply refer back to it and keep the same letters.";
   const box=(title,list,lk)=>`<details><summary>${title}</summary><div class="in"><div style="margin:6px 0 10px"><span class="seg" data-lang><button data-v="en" class="on">English (working translation)</button><button data-v="es">Español (texto oficial)</button></span></div><ol class="law">${list.map(o=>`<li class="${o.extra?"x":""}"><b>${mark(o)}</b><span><span data-l="en">${hl(o.en,o.k,"en",lk)}${o.extra?' <span class="addtag">added</span>':""}${o.split?' <span class="chgtag">split from k)</span>':(o.changed?' <span class="chgtag">changed</span>':"")}</span><span data-l="es" style="display:none">${hl(o.es,o.k,"es",lk)}</span></span></li>`).join("")}</ol></div></details>`;
   let h=box("Royal Decree 217/2022, art. 7 · ESO (a–l)",RD217)+box("Royal Decree 243/2022, art. 7 · Bachillerato (a–o)",RD243);
@@ -792,13 +833,15 @@ function legal(){
 $("#laws").addEventListener("click",e=>{const b=e.target.closest("[data-lang] button");if(!b)return;const d=b.closest(".in");d.querySelectorAll("[data-lang] button").forEach(x=>x.classList.toggle("on",x===b));d.querySelectorAll("[data-l]").forEach(x=>x.style.display=x.dataset.l===b.dataset.v?"":"none")});
 
 /* ---------- 4 ladder ---------- */
+const ART={spain:`<svg viewBox="0 0 108 80" class="art"><path d="M11.4 2.8 L19.0 3.8 L28.1 3.8 L38.0 5.7 L45.6 4.8 L57.0 5.7 L58.5 5.7 L61.6 9.5 L72.2 12.3 L82.8 13.3 L96.5 15.2 L95.0 20.9 L88.9 24.7 L79.8 28.5 L77.5 31.3 L71.4 39.0 L69.9 43.7 L73.7 49.4 L68.4 54.2 L66.1 58.9 L65.4 60.8 L60.0 64.6 L57.0 69.3 L50.2 69.3 L38.8 69.3 L31.9 75.0 L29.6 76.0 L26.6 73.2 L24.3 68.4 L19.8 64.6 L16.0 64.6 L15.2 60.8 L19.0 55.1 L16.7 49.4 L19.0 45.6 L15.2 40.8 L19.8 35.2 L20.5 28.5 L25.1 22.8 L22.0 20.0 L17.5 20.0 L10.6 20.9 L4.6 20.0 L4.6 13.3 L1.5 9.5 L7.6 5.7 Z" fill="#c60b1e" stroke="#7d0613" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="94.2" cy="41.8" rx="3.6" ry="2.4" fill="#c60b1e" stroke="#7d0613"/><ellipse cx="103.4" cy="38.0" rx="2" ry="1.2" fill="#c60b1e" stroke="#7d0613"/><ellipse cx="82.8" cy="47.5" rx="1.6" ry="1.2" fill="#c60b1e" stroke="#7d0613"/></svg>`,mur:`<svg viewBox="0 0 90 60" class="art flag"><rect width="90" height="60" rx="3" fill="#9b1b30"/><g transform="translate(5 5)" fill="#f3c316"><rect x="0" y="3" width="10" height="8"/><rect x="0" y="0" width="2.4" height="3"/><rect x="3.8" y="0" width="2.4" height="3"/><rect x="7.6" y="0" width="2.4" height="3"/><rect x="4" y="7" width="2" height="4" fill="#9b1b30"/></g><g transform="translate(18 5)" fill="#f3c316"><rect x="0" y="3" width="10" height="8"/><rect x="0" y="0" width="2.4" height="3"/><rect x="3.8" y="0" width="2.4" height="3"/><rect x="7.6" y="0" width="2.4" height="3"/><rect x="4" y="7" width="2" height="4" fill="#9b1b30"/></g><g transform="translate(5 19)" fill="#f3c316"><rect x="0" y="3" width="10" height="8"/><rect x="0" y="0" width="2.4" height="3"/><rect x="3.8" y="0" width="2.4" height="3"/><rect x="7.6" y="0" width="2.4" height="3"/><rect x="4" y="7" width="2" height="4" fill="#9b1b30"/></g><g transform="translate(18 19)" fill="#f3c316"><rect x="0" y="3" width="10" height="8"/><rect x="0" y="0" width="2.4" height="3"/><rect x="3.8" y="0" width="2.4" height="3"/><rect x="7.6" y="0" width="2.4" height="3"/><rect x="4" y="7" width="2" height="4" fill="#9b1b30"/></g><path transform="translate(52 30)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/><path transform="translate(64 30)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/><path transform="translate(76 30)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/><path transform="translate(52 39)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/><path transform="translate(64 39)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/><path transform="translate(76 39)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/><path transform="translate(64 48)" d="M0 6 L1 0 L3 3.5 L5 0 L7 3.5 L9 0 L10 6 Z" fill="#f3c316"/></svg>`,cv:`<svg viewBox="0 0 90 60" class="art flag"><rect width="90" height="60" rx="3" fill="#fcdd09"/><rect x="20" y="6.67" width="70" height="6.67" fill="#da121a"/><rect x="20" y="20.009999999999998" width="70" height="6.67" fill="#da121a"/><rect x="20" y="33.35" width="70" height="6.67" fill="#da121a"/><rect x="20" y="46.69" width="70" height="6.67" fill="#da121a"/><rect width="20" height="60" fill="#0f47af" rx="3"/><rect x="16" width="4" height="60" fill="#da121a"/><path d="M4 30 L5.5 22 L8 27 L10 20 L12 27 L14.5 22 L16 30 Z" fill="#fcdd09"/></svg>`,school:`<svg viewBox="0 0 64 64" class="art"><path d="M8 28 L32 12 L56 28" fill="none" stroke="#1F4E9A" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="27" width="40" height="27" fill="#eef3fb" stroke="#1F4E9A" stroke-width="3"/><rect x="27" y="38" width="10" height="16" fill="#1F4E9A"/><rect x="16" y="32" width="7" height="7" fill="#fff" stroke="#1F4E9A" stroke-width="2"/><rect x="41" y="32" width="7" height="7" fill="#fff" stroke="#1F4E9A" stroke-width="2"/><path d="M32 12 V4 h9 v5 h-9" fill="#c8a951" stroke="#1F4E9A" stroke-width="2"/><circle cx="32" cy="22" r="3" fill="#fff" stroke="#1F4E9A" stroke-width="2"/></svg>`,teacher:`<svg viewBox="0 0 64 64" class="art"><rect x="26" y="8" width="32" height="22" rx="2" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M31 15 h18 M31 21 h12" stroke="#1F4E9A" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="20" r="7" fill="#f2d4b8" stroke="#111" stroke-width="2.5"/><path d="M6 56 v-14 a12 12 0 0 1 24 0 v14" fill="#1F4E9A" stroke="#111" stroke-width="2.5"/><path d="M26 38 L38 26" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>`,book:`<svg viewBox="0 0 64 64" class="art"><path d="M8 12 h20 a6 6 0 0 1 6 6 v36 a5 5 0 0 0 -5 -5 H8 z" fill="#eef3fb" stroke="#1F4E9A" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 12 H36 a6 6 0 0 0 -6 6 v36 a5 5 0 0 1 5 -5 h21 z" fill="#fff" stroke="#1F4E9A" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 22h12M14 28h12M14 34h9M38 22h12M38 28h12" stroke="#1F4E9A" stroke-width="2" stroke-linecap="round"/></svg>`,law:`<svg viewBox="0 0 64 64" class="art"><path d="M32 8v48M16 56h32M14 18h36" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M14 18 L6 36 a8 8 0 0 0 16 0 Z M50 18 L42 36 a8 8 0 0 0 16 0 Z" fill="#f6e7b8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="10" r="4" fill="#c8a951" stroke="#111" stroke-width="2"/></svg>`,en:`<svg viewBox="0 0 64 64" class="art"><rect x="10" y="8" width="44" height="48" rx="4" fill="#fff" stroke="#1F4E9A" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#1F4E9A">EN</text><path d="M18 46h28" stroke="#1F4E9A" stroke-width="2" stroke-linecap="round"/></svg>`,star:`<svg viewBox="0 0 64 64" class="art"><circle cx="32" cy="32" r="24" fill="#eef3fb" stroke="#1F4E9A" stroke-width="2.5"/><path d="M32 16l4.6 9.6 10.4 1.5-7.5 7.3 1.8 10.4L32 39.9l-9.3 4.9 1.8-10.4-7.5-7.3 10.4-1.5z" fill="#1F4E9A"/></svg>`,link:`<svg viewBox="0 0 64 64" class="art"><rect x="6" y="20" width="22" height="24" rx="6" fill="#f1ecf8" stroke="#5b2a8c" stroke-width="2.5"/><rect x="36" y="20" width="22" height="24" rx="6" fill="#eef3fb" stroke="#1F4E9A" stroke-width="2.5"/><path d="M28 32h8" stroke="#111" stroke-width="3" stroke-linecap="round"/><text x="17" y="37" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#5b2a8c">SC</text><text x="47" y="37" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" fill="#1F4E9A">DESC</text></svg>`};
 function ladder(){
   const cv=st.r==="cv",b=isB();
   const L=[["The State",(b?"Royal Decree 243/2022, art. 7":"Royal Decree 217/2022, art. 7"),"The objectives as written"],
    ["The Region",cv?(b?"Decree 108/2022, art. 7":"Decree 107/2022, art. 7"):(b?"Decree 251/2022, art. 7":"Decree 235/2022, art. 7"),cv?"Numbers them and adds some":"Refers back to the RD"],
    ["The school",cv?"<span class=new>School curricular plan</span> (concreción curricular), part of the School Educational Project":"<span class=new>Curricular proposal</span> (propuesta curricular), part of the School Educational Project",cv?(b?"Objectives <b>personalised</b> to the context · "+tip("D 108/2022, art. 22.2","As amended by D 103/2026, in force from 2026-27: the teaching staff approves the plan to develop the principles, objectives and pedagogical approach and adapt them to the school context."):"Objectives <b>personalised</b> to the context · "+tip("D 107/2022, art. 21","School curricular plan, part of the School Educational Project, drafted by the COCOPE and approved by the teaching staff to develop the principles, objectives and pedagogical approach of the school.")):"Objectives <b>personalised</b> to the context · "+(b?tip("D 251/2022, art. 29.2.a)","The curricular proposal must include the adaptation of the general objectives to the school's context."):tip("D 235/2022, art. 36.2.a)","The curricular proposal must include the adaptation of the general objectives to the school's context."))],
    ["The teacher",cv?"Departmental pedagogical proposal + classroom programme":"Teaching programme (programación docente)","Our <b>contribution</b> from our units · "+(cv?(b?tip("D 108/2022, arts. 22–23.4","Departmental pedagogical proposal (art. 22.4–5) and classroom programme (art. 23.4, elements a–g, as amended by D 103/2026)."):tip("D 107/2022, arts. 21–22","Departmental pedagogical proposal and classroom programme (art. 22.4, elements a–f).")):(b?tip("D 251/2022, art. 30","Teaching programmes drawn up by the departments."):tip("D 235/2022, art. 37","Teaching programmes drawn up by the departments.")))]];
-  $("#ladder").innerHTML=L.map((r,i)=>`<div class="rung ${i>1?"s":""}"><span class="num">${i+1}</span><b>${r[1]}</b><span class="small">${r[2]}</span><span class="who">${r[0]}</span></div>`).join("");
+  const A=[ART.spain,ART[st.r],ART.school,ART.teacher],W=["The State","The Region · "+(cv?"Comunitat Valenciana":"Region of Murcia"),"The school","The teacher · you"];
+  $("#ladder").innerHTML=L.map((r,i)=>`<div class="wd ${i>1?"s":""}" style="margin-left:${i*28}px"><div class="wd-art">${A[i]}</div><div class="wd-t"><small>${i+1} · ${W[i]}</small><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('<div class="wd-ar"></div>');
 }
 
 /* ---------- 5 explorer ---------- */
@@ -917,6 +960,7 @@ function checklist(){
 }
 $("#checks").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(!c)return;c.classList.toggle("done");let s={};try{s=JSON.parse(localStorage.getItem("fs-so-check")||"{}");s[c.dataset.c]=c.classList.contains("done");localStorage.setItem("fs-so-check",JSON.stringify(s))}catch(err){}});
 
+$("#lvSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.lv=+b.dataset.v;legal()});
 $("#regBadge").addEventListener("click",()=>{const v=st.r==="mur"?"cv":"mur";$(`#segR button[data-v=${v}]`).click()});
 function refs(){
   const cv=st.r==="cv";
@@ -949,7 +993,7 @@ function stepLegal(){
 function svGo(sec,i){$$(".sv-dot",sec).forEach((d,j)=>{d.classList.toggle("on",j===i);d.classList.toggle("done",j<i)});$$(".sv-panel",sec).forEach((p,j)=>p.classList.toggle("on",j===i));}
 $$(".sv-dot").forEach(d=>d.addEventListener("click",()=>svGo(d.closest("section"),+d.dataset.s)));
 $$(".sv-next,.sv-prev").forEach(b=>b.addEventListener("click",()=>{const sec=b.closest("section"),i=+b.closest(".sv-panel").dataset.p;svGo(sec,i+(b.classList.contains("sv-next")?1:-1));sec.querySelector(".sv-rail").scrollIntoView({behavior:"smooth",block:"start"})}));
-$$("[data-goto]").forEach(x=>x.addEventListener("click",e=>{e.preventDefault();goT(x.dataset.goto)}));
+$$("[data-goto]").forEach(x=>x.addEventListener("click",e=>{e.preventDefault();goT(x.dataset.goto);if(x.dataset.open!=null){const d=$$("section.pg.on details.bd");d.forEach((q,j)=>q.open=j===+x.dataset.open)}}));
 const MOBJ=[["a","Citizenship · Human rights",["CCL5","CC3","CPSAA3"],""],["b","Discipline · Study · Teamwork",["CPSAA3","CPSAA5"],""],["c","Gender equality · Stereotypes",["CCL5","CC3"],""],["d","Emotional well-being · Peaceful conflict resolution",["CPSAA1","CCL5","CC3"],""],["e","Information skills · Digital ethics",["CCL3","CD1","CD2"],""],["f","Scientific knowledge · Problem-solving",["STEM1"],"Indirect"],["g","Entrepreneurship · Learning to learn",["CE1","CPSAA5"],""],["h","Spanish language · Literature",["CP2","CCL2"],"Indirect"],["i","Foreign languages",["CP1","CCL1","CCL2"],"Direct"],["j","Culture · Heritage",["CP3","CCEC1"],""],["k","Health · Body · Environment",["CPSAA1","CC3"],"Indirect"],["l","Artistic appreciation",["CCEC2","CCEC3"],""]];
 const MUNIT={"a":[4,8],"b":[6],"c":[3,7],"d":[5,1],"e":[2],"f":[6],"g":[8,12],"h":[10],"i":[1,9],"j":[9],"k":[1,12],"l":[11,10]};
 let uSel="c";
@@ -964,7 +1008,7 @@ const goT=t=>go(pages.findIndex(p=>p.dataset.t.startsWith(t)));
 $("#toSteps").addEventListener("click",e=>{e.preventDefault();goT("Your task")});
 $("#toModels").addEventListener("click",()=>goT("Models"));
 $("#segStep").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#segStep button").forEach(x=>x.classList.toggle("on",x===b));$("#stepA").style.display=b.dataset.v==="A"?"":"none";$("#stepB").style.display=b.dataset.v==="B"?"":"none"});
-function render(){six();legal();ladder();explorer();descriptors();persOpts();contrib();scale();opt();checklist();tpls();stepLegal()}
+function render(){st.lv=null;six();legal();ladder();explorer();descriptors();persOpts();contrib();scale();opt();checklist();tpls();stepLegal()}
 render();
 const h=parseInt((location.hash||"").replace("#s",""));go(h>0?h-1:0);
 addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight")go(st.pg+1);if(e.key==="ArrowLeft")go(st.pg-1)});
