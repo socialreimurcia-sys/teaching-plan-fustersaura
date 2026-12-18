@@ -108,6 +108,7 @@ select,input[type=text]{font:16px Arial;padding:10px 12px;border:1.5px solid #c9
 .chg{color:#1F4E9A;font-weight:700;border-bottom:1.5px dotted #1F4E9A;cursor:help;position:relative}
 .chg .tt{visibility:hidden;opacity:0;position:absolute;z-index:40;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:300px;background:#111;color:#fff;font-size:13px;line-height:1.45;padding:9px 11px;border-radius:8px;font-weight:400;transition:opacity .15s}
 .chg:hover .tt,.chg:focus .tt{visibility:visible;opacity:1}
+.chg.soft{color:inherit;font-weight:inherit;border-bottom:1.5px dotted #9a9a96}
 .ob.addobj{border-color:#6A1B9A;border-width:2px}.ob.addobj.on{background:#6A1B9A;border-color:#6A1B9A}
 .ob.chgobj b{color:#1F4E9A}.ob.on.chgobj b{color:#fff}
 .ob .addtag,.ob .chgtag{color:#fff;font-size:10px}
@@ -415,7 +416,7 @@ const CHG = {
   "8":[{en:"as evidence of multilingualism and multiculturalism",es:"como muestra del multilingüismo y de la multiculturalidad",note:"Added by D 108/2022 to RD 243/2022 h)."}]
  },
  murESO:{
-  "h":[{en:"in the Spanish language",es:"en la lengua castellana",note:"D 235/2022 omits “and, where there is one, the co-official language of the autonomous community”, because Murcia has no co-official language."}]
+  "h":[{en:"in the Spanish language",es:"en la lengua castellana",note:"D 235/2022 omits “and, where there is one, the co-official language of the autonomous community”, because Murcia has no co-official language. Same objective, nothing else changes.",soft:1}]
  }
 };
 const MUR_H={en:"Understand and express complex texts and messages correctly, orally and in writing, in the Spanish language, and begin to know, read and study literature.",es:"Comprender y expresar con corrección, oralmente y por escrito, en la lengua castellana, textos y mensajes complejos, e iniciarse en el conocimiento, la lectura y el estudio de la literatura."};
@@ -515,7 +516,8 @@ function normName(){
   return isB()?"Decree 108/2022, art. 7 (1–16)":"Decree 107/2022, art. 7 (1–14)";
 }
 function chgOf(k,listKey){const key=listKey||(st.r==="cv"?(isB()?"cvBACH":"cvESO"):(isB()?"":"murESO"));return (CHG[key]||{})[k]||[]}
-function hl(text,k,lang,listKey){let t=esc(text);for(const c of chgOf(k,listKey)){const f=esc(lang==="es"?c.es:c.en);t=t.replace(f,`<span class="chg" tabindex="0">${f}<span class="tt">${esc(c.note)}</span></span>`)}return t}
+function realChg(k){return chgOf(k).filter(c=>!c.soft)}
+function hl(text,k,lang,listKey){let t=esc(text);for(const c of chgOf(k,listKey)){const f=esc(lang==="es"?c.es:c.en);t=t.replace(f,`<span class="${c.soft?"chg soft":"chg"}" tabindex="0">${f}<span class="tt">${esc(c.note)}</span></span>`)}return t}
 const mark=o=>/^\d/.test(o.k)?o.k+".":o.k+")";
 
 /* ---------- nav ---------- */
@@ -559,7 +561,7 @@ function legal(){
   const box=(title,list,lk)=>`<details><summary>${title}</summary><div class="in"><div style="margin:6px 0 10px"><span class="seg" data-lang><button data-v="en" class="on">English (working translation)</button><button data-v="es">Español (texto oficial)</button></span></div><ol class="law">${list.map(o=>`<li class="${o.extra?"x":""}"><b>${mark(o)}</b><span><span data-l="en">${hl(o.en,o.k,"en",lk)}${o.extra?' <span class="addtag">added</span>':""}${o.split?' <span class="chgtag">split from k)</span>':(o.changed?' <span class="chgtag">changed</span>':"")}</span><span data-l="es" style="display:none">${hl(o.es,o.k,"es",lk)}</span></span></li>`).join("")}</ol></div></details>`;
   let h=box("Royal Decree 217/2022, art. 7 · ESO (a–l)",RD217)+box("Royal Decree 243/2022, art. 7 · Bachillerato (a–o)",RD243);
   if(cv) h+=box("Decree 107/2022, art. 7 · ESO, Comunitat Valenciana (1–14)",resolve(D107,RD217),"cvESO")+box("Decree 108/2022, art. 7 · Bachillerato, Comunitat Valenciana (1–16)",resolve(D108,RD243),"cvBACH");
-  else h+=`<details><summary>Decree 235/2022 and Decree 251/2022, art. 7 · Region of Murcia</summary><div class="in"><p class="small">Both articles open with “In accordance with Article 7 of Royal Decree 217/2022 [243/2022]…” and list exactly the same objectives with the same letters. Unfold the Royal Decrees above to read them. The only difference is in ESO objective h): ${hl(MUR_H.en,"h","en","murESO")}.</p></div></details>`;
+  else h+=`<details><summary>Decree 235/2022 and Decree 251/2022, art. 7 · Region of Murcia</summary><div class="in"><p class="small">Both articles open with “In accordance with Article 7 of Royal Decree 217/2022 [243/2022]…” and list exactly the same objectives with the same letters. Unfold the Royal Decrees above to read them. The only difference is in ESO objective h) (hover the dotted words): ${hl(MUR_H.en,"h","en","murESO")}.</p></div></details>`;
   $("#laws").innerHTML=h;
 }
 $("#laws").addEventListener("click",e=>{const b=e.target.closest("[data-lang] button");if(!b)return;const d=b.closest(".in");d.querySelectorAll("[data-lang] button").forEach(x=>x.classList.toggle("on",x===b));d.querySelectorAll("[data-l]").forEach(x=>x.style.display=x.dataset.l===b.dataset.v?"":"none")});
@@ -579,7 +581,7 @@ function explorer(){
   const L=objectives();
   $("#objBadge").textContent=normName();$("#objBadge").className="reg "+st.r;
   $("#objIntro").innerHTML=st.r==="cv"?"The Valencian decree numbers the objectives. Purple cards are objectives the Valencian decree <b>adds</b>; blue numbers mark objectives whose wording changes.":"The Murcia decree keeps the Royal Decree's letters.";
-  $("#objs").innerHTML=L.map(o=>`<button class="ob ${st.obj===o.k?"on":""} ${o.extra?"addobj":""} ${chgOf(o.k).length?"chgobj":""}" data-o="${o.k}"><b>${mark(o)}${o.extra?'<span class="addtag">added</span>':""}${chgOf(o.k).length?'<span class="chgtag">'+(o.split?"split":"changed")+'</span>':""}</b><span>${st.lab?esc(o.lab):"…"}</span>${st.desc?`<span style="display:block;margin-top:4px;font-weight:700;color:inherit">${o.d.map(dtip).join(" · ")}</span>`:""}</button>`).join("");
+  $("#objs").innerHTML=L.map(o=>`<button class="ob ${st.obj===o.k?"on":""} ${o.extra?"addobj":""} ${realChg(o.k).length?"chgobj":""}" data-o="${o.k}"><b>${mark(o)}${o.extra?'<span class="addtag">added</span>':""}${realChg(o.k).length?'<span class="chgtag">'+(o.split?"split":"changed")+'</span>':""}</b><span>${st.lab?esc(o.lab):"…"}</span>${st.desc?`<span style="display:block;margin-top:4px;font-weight:700;color:inherit">${o.d.map(dtip).join(" · ")}</span>`:""}</button>`).join("");
   $("#tLab").classList.toggle("on",st.lab);$("#tDesc").classList.toggle("on",st.desc);
   const o=L.find(x=>x.k===st.obj);
   if(!o){$("#objPanel").innerHTML='<p class="muted">Select an objective to see its text, label, descriptors and an example.</p>';return}
