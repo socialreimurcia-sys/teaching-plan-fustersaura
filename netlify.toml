@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self' https://cursosfustersaura.es https://*.cursosfustersaura.es"
+
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Content-Disposition = "attachment"
+
+[[headers]]
+  for = "/templates/*"
+  [headers.values]
+    Content-Disposition = "attachment"
