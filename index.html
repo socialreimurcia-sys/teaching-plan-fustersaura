@@ -47,16 +47,32 @@ input:focus{outline:none;border-color:#111}
 .note{color:var(--muted);font-size:13.5px;text-align:center;margin-top:14px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 @media(max-width:600px){h1{font-size:28px}.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+
+:root{--blue:#1F4E9A;--blue2:#e9f0fb}
+main{max-width:1120px;padding:44px 26px 70px}
+h1{font-size:38px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:-6px 0 30px}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:5px}.sw.b{background:var(--blue)}.sw.g{background:#d9d9d6;opacity:.7}
+.tiles{gap:22px}
+.tile{min-height:220px;padding:28px 26px;border-radius:20px}
+.tile.mine{border:2px solid var(--blue);color:#0f2a55;background:#fff}
+.tile.mine svg,.tile.mine .no,.tile.mine .go{color:var(--blue)}
+.tile.mine h3{color:var(--blue)}
+.tile.mine p{opacity:.85}
+.tile.mine:not(.open){background:var(--blue2)}
+.tile.mine.open{background:var(--blue);color:#fff}
+.tile.mine.open svg,.tile.mine.open .no,.tile.mine.open h3,.tile.mine.open .go{color:#fff}
+.tile.mine.open p{opacity:.9}
+.tile.mine .go{font-style:normal;font-weight:700}
+.tile.off{border:1.5px solid #e6e6e3;background:#f6f6f4;color:#9a9a96;opacity:.5;box-shadow:none}
+.tile.off .go{display:none}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <footer>FUSTERSAURA English Life · www.fustersaura.es</footer>
-<script src="/vendor/supabase.js"></script>
 <script>
-const SUPA_URL='https://hebhgzhvdluvzyhqnpdm.supabase.co';
-const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlYmhnemh2ZGx1dnp5aHFucGRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkzMTI3NjAsImV4cCI6MjEwNDg4ODc2MH0.rFTKtPtWLZCPD5jIaaxTwiZoBu0RGAmJYd2xXnWLNpY';
-const sb=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{storageKey:'tp-teacher-auth'}});
 const $=s=>document.querySelector(s), app=$('#app');
 const st={get:k=>{try{return localStorage.getItem('tp:'+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('tp:'+k,v)}catch(e){}},del:k=>{try{localStorage.removeItem('tp:'+k)}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -93,83 +109,39 @@ const TOC=[
    {n:'3b',t:'Addressees',d:'The group: level, profile, needs and starting point of your students.',i:'users'}]},
  {sec:'4',title:'Attention to Diversity',items:[{n:'4',t:'Attention to Diversity (UDL)',d:'Universal Design for Learning and the measures for students with specific needs.',i:'hand'}]},
  {sec:'5',title:'Curricular Elements',items:[
-   {n:'5a',t:'General Stage Objectives',d:'Locate, label, personalise and contribute to the stage objectives. Templates and completed models.',i:'target',href:'/stage-objectives/'},
-   {n:'5b',t:'Key Competences and Exit Profile',d:'The eight key competences and the operational descriptors of the exit profile.',i:'star'},
-   {n:'5c',t:'Specific Competences',d:'The specific competences of English and how they connect to the descriptors.',i:'puzzle'},
-   {n:'5d',t:'Evaluation Criteria',d:'The criteria for each specific competence and how you select and grade them.',i:'check'},
-   {n:'5e',t:'Basic Knowledge',d:'Communication, plurilingualism and interculturality: the three blocks of basic knowledge.',i:'layers'},
-   {n:'5f',t:'Transversal Elements and Interdisciplinary Connections',d:'Cross-curricular elements, the SDGs and links with other subjects.',i:'link'}]},
- {sec:'6',title:'Sequencing of Units',items:[{n:'6',t:'Sequencing of Units (Tables)',d:'The twelve units: topics, tasks, final products and their curricular elements.',i:'table'}]},
- {sec:'7',title:'Methodology',items:[{n:'7',t:'Methodology',d:'Principles, learning situations, macrostructure and microstructure, activity types, complementary activities.',i:'gear'}]},
+   {n:'5a',mine:1,t:'General Stage Objectives',d:'Locate, label, personalise and contribute to the stage objectives. Templates and completed models.',i:'target',href:'/stage-objectives/'},
+   {n:'5b',mine:1,t:'Key Competences and Exit Profile',d:'The eight key competences and the operational descriptors of the exit profile.',i:'star'},
+   {n:'5c',mine:1,t:'Specific Competences',d:'The specific competences of English and how they connect to the descriptors.',i:'puzzle'},
+   {n:'5d',mine:1,t:'Evaluation Criteria',d:'The criteria for each specific competence and how you select and grade them.',i:'check'},
+   {n:'5e',mine:1,t:'Basic Knowledge',d:'Communication, plurilingualism and interculturality: the three blocks of basic knowledge.',i:'layers'},
+   {n:'5f',mine:1,t:'Transversal Elements and Interdisciplinary Connections',d:'Cross-curricular elements, the SDGs and links with other subjects.',i:'link'}]},
+ {sec:'6',title:'Sequencing of Units',items:[{n:'6',mine:1,t:'Sequencing of Units (Tables)',d:'The twelve units: topics, tasks, final products and their curricular elements.',i:'table'}]},
+ {sec:'7',title:'Methodology',items:[{n:'7',mine:1,t:'Methodology',d:'Principles, learning situations, macrostructure and microstructure, activity types, complementary activities.',i:'gear'}]},
  {sec:'8',title:'Materials and Resources',items:[{n:'8',t:'Materials and Resources: ICTs',d:'Digital and printed resources, platforms and the language assistant.',i:'screen'}]},
  {sec:'9',title:'Groupings',items:[{n:'9',t:'Groupings and Classroom Arrangement',d:'Individual, pair, group and whole-class work and how the room is organised.',i:'grid'}]},
  {sec:'10',title:'Reading and Expression',items:[{n:'10',t:'Promotion of Reading and Oral/Written Expression',d:'Reading plan, reading time and the development of oral and written expression.',i:'read'}]},
  {sec:'11',title:'Assessment',items:[
-   {n:'11a',t:'Assessment of Learning',d:'Continuous, formative and integrative assessment, and self- and peer-assessment.',i:'clip'},
-   {n:'11b',t:'Marking Criteria and Instruments',d:'Instruments linked to the evaluation criteria and how the mark is obtained.',i:'percent'}]},
- {sec:'12',title:'Evaluation of Teaching',items:[{n:'12',t:'Evaluation of Teaching',d:'How you assess your own practice and the teaching plan itself.',i:'mirror'}]},
- {sec:'13',title:'Communication',items:[{n:'13',t:'Communication with Families, Teachers and Students',d:'Channels, meetings and shared information throughout the year.',i:'chat'}]},
+   {n:'11a',mine:1,t:'Assessment of Learning',d:'Continuous, formative and integrative assessment, and self- and peer-assessment.',i:'clip'},
+   {n:'11b',mine:1,t:'Marking Criteria and Instruments',d:'Instruments linked to the evaluation criteria and how the mark is obtained.',i:'percent'}]},
+ {sec:'12',title:'Evaluation of Teaching',items:[{n:'12',mine:1,t:'Evaluation of Teaching',d:'How you assess your own practice and the teaching plan itself.',i:'mirror'}]},
+ {sec:'13',title:'Communication',items:[{n:'13',mine:1,t:'Communication with Families, Teachers and Students',d:'Channels, meetings and shared information throughout the year.',i:'chat'}]},
  {sec:'14',title:'Bibliography',items:[{n:'14',t:'Bibliography / References',d:'Legislation and academic references in APA 7.',i:'biblio'}]}
 ];
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]||I.book}</svg>`;
 
 function home(){
-  const name=st.get('name');
-  const card=(s,it)=>{const sub=s.items.length>1?`${esc(s.sec)} · ${esc(s.title)}`:`Part ${esc(s.sec)}`;
-    return it.href
-      ?`<a class="tile" href="${it.href}" data-href="${it.href}">${svg(it.i)}<span class="no">${sub.toUpperCase()}</span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><span class="go">Open →</span></a>`
-      :`<div class="tile off" aria-disabled="true">${svg(it.i)}<span class="no">${sub.toUpperCase()}</span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><span class="go">Coming soon</span></div>`};
+  const card=(s,it)=>{const sub=(s.items.length>1?`${s.sec} · ${s.title}`:`Part ${s.sec}`).toUpperCase();
+    const cls=it.mine?'tile mine':'tile off', inner=`${svg(it.i)}<span class="no">${esc(sub)}</span><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>`;
+    return it.href?`<a class="${cls} open" href="${it.href}">${inner}<span class="go">Open →</span></a>`
+                  :`<div class="${cls}">${inner}<span class="go">${it.mine?'Coming soon':''}</span></div>`};
   const tiles=`<div class="tiles">`+TOC.flatMap(s=>s.items.map(it=>card(s,it))).join('')+`</div>`;
-  app.innerHTML=`<div class="top"><div class="brand"><img class="logo" src="/logo.png" alt="FUSTERSAURA">Teaching Plan</div>${st.get('auth')?'<button id="out">Log out</button>':'<button id="in">Log in</button>'}</div>
-  <main><p class="kick">Welcome</p><h1>Hello${st.get('auth')?', '+esc(name||'Teacher'):''}</h1>
-  <p class="lead">Your English Teaching Plan, part by part. Choose a part to start.</p>${tiles}</main>`;
-  if($('#out')) $('#out').onclick=async()=>{['auth','name','token'].forEach(st.del);try{await sb.auth.signOut()}catch(e){}home()};
-  if($('#in')) $('#in').onclick=()=>login('student');
-  document.querySelectorAll('a.tile[data-href]').forEach(a=>a.onclick=e=>{ if(!st.get('auth')){e.preventDefault(); login('student',a.dataset.href);} });
+  app.innerHTML=`<div class="top"><div class="brand"><img class="logo" src="/logo.png" alt="FUSTERSAURA">Teaching Plan</div></div>
+  <main><p class="kick">Welcome</p><h1>Hello</h1>
+  <p class="lead">Your English Teaching Plan, part by part. Choose a part to start.</p>
+  <div class="legend"><span><i class="sw b"></i>Parts we work on together</span><span><i class="sw g"></i>Other parts of the teaching plan</span></div>${tiles}</main>`;
 }
 
-function login(mode,next){ next=next||new URLSearchParams(location.search).get('next')||'';
-  app.innerHTML=`<div class="auth"><img class="logo" src="/logo.png" alt="FUSTERSAURA English Life">
-   <h1>Teaching Plan</h1><p class="lead">Log in to open this part of your teaching plan.</p>
-   <div class="seg"><button data-m="student" class="${mode==='student'?'on':''}">Student</button><button data-m="teacher" class="${mode==='teacher'?'on':''}">Teacher</button></div>
-   ${mode==='student'
-    ?`<label for="u">DNI / NIE</label><input id="u" autocomplete="username" placeholder="12345678Z">
-      <label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
-      <button class="btn" id="go">Log in</button><div class="err" id="err"></div>
-      <p class="note">Same DNI and password as the reservations app. If you forgot it, ask your teacher.</p>`
-    :`<label for="u">Email</label><input id="u" type="email" autocomplete="username">
-      <label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
-      <button class="btn" id="go">Log in</button><div class="err" id="err"></div>`}
-   <p class="note"><a href="/" id="back" style="color:#111;font-weight:700">← Back to the parts</a></p>
-  </div>`;
-  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>login(b.dataset.m,next));
-  $('#back').onclick=e=>{e.preventDefault();history.replaceState(null,'','/');home()};
-  const err=t=>$('#err').textContent=t;
-  const go=async()=>{
-    const b=$('#go'),u=$('#u').value.trim(),p=$('#p').value; if(!u||!p) return err('Fill in both fields.');
-    b.disabled=true; err('');
-    try{
-      if(mode==='student'){
-        const {data,error}=await sb.rpc('rs_login',{p_dni:u,p_pass:p});
-        if(error) throw new Error(error.message);
-        if(!data||!data.token) throw new Error((data&&data.error_acceso)||'Wrong DNI or password.');
-        st.set('token',data.token); st.set('auth','student');
-        try{const {data:e}=await sb.rpc('rs_estado',{p_token:data.token}); if(e&&e.alumno&&e.alumno.nombre) st.set('name',e.alumno.nombre);}catch(x){}
-      }else{
-        const {error}=await sb.auth.signInWithPassword({email:u,password:p});
-        if(error) throw new Error('Wrong email or password.');
-        const {data:ok}=await sb.rpc('cu_es_admin');
-        if(!ok){await sb.auth.signOut(); throw new Error('This account has no teacher access.');}
-        st.set('auth','teacher'); st.set('name','Teacher');
-      }
-      const nx=next;
-      if(nx&&/^\/[a-z0-9\-\/]*$/i.test(nx)) location.href=nx; else { history.replaceState(null,'','/'); home(); }
-    }catch(e){ err(/fetch|network/i.test(e.message)?'No connection. Check the internet and try again.':e.message); b.disabled=false; }
-  };
-  $('#go').onclick=go; $('#p').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
-}
-
-(new URLSearchParams(location.search).get('next') && !st.get('auth')) ? login('student') : home();
+home();
 </script>
 </body>
 </html>
