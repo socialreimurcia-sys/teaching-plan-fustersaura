@@ -1008,7 +1008,7 @@ function ckData(){
   return {name,G:[["Format",["Word file (.docx), named “Surname Name - Stage Objectives "+name+".docx”.","Instruction box and all grey notes deleted."]],
    ["Introduction",["Correct definition of the general stage objectives.","Correct legislation, in order: "+leg+".","States that the reformulation is part of the "+doc+", with the context features and priorities.","Explains the two levels of contribution (general and specific).","Explains where the descriptors come from."]],
    ["Chart",["All objectives "+range+", in order.","Objectives quoted literally or summarised with (…), never paraphrased.","Every objective reformulated with a real plan, programme or activity of the school, in bold italics.","A general and a specific contribution for every objective.","Two or three descriptors per objective, taken only from the English pool.","Direct and indirect contributions stated honestly."]],
-   ["Annex",["Unit numbers and titles in the chart match the annex."]]]};
+   ["Annex (optional)",["Units annex included, or a note saying you have not done your units yet. If included, unit numbers and titles in the chart match it."]]]};
 }
 function task(){
   const cv=st.r==="cv",name=cv?"Valencia ESO":"Murcia ESO";
@@ -1019,7 +1019,7 @@ function task(){
    "<b>Download</b> the blank template and the checklist for your region.",
    "<b>Write the introduction</b> in your own words: (1.1) definition; (1.2) legislation, in order "+(cv?"LOE art. 23 → RD 217/2022 art. 7 → Decree 107/2022 art. 7":"LOE art. 23 → RD 217/2022 art. 7 → Decree 235/2022 art. 7")+"; (1.3) what we do with the objectives: <b>reformulate</b> them, which is part of the "+doc+", and set out our <b>contribution</b>, general and specific, with the descriptors.",
    "<b>Complete the chart</b> for every objective ("+(cv?"1 to 14":"a) to l)")+"): the objective quoted literally or summarised with (…), your reformulation in <b>bold italics</b>, two or three descriptors, and the general and specific contribution.",
-   "<b>Fill in the annex</b> with your twelve units: the units you mention in the chart must match it.",
+   "<b>Annex (optional):</b> list your twelve units if you have them. It is optional, but it helps me give you more accurate feedback, because your contribution is based on your units. If you have not done them yet, just say so in the annex.",
    "<b>Check</b> every item of the checklist and delete the instruction box and the grey notes.",
    "<b>Upload</b> the Word file to Moodle by <b>4 January 2027</b>."].map(t=>`<li>${t}</li>`).join("");
   $("#tkName").textContent="Surname Name - Stage Objectives "+name+".docx";
